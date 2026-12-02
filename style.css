@@ -853,8 +853,42 @@ body.view-part #content {
 #content .md-cols-4 th:nth-child(4),
 #content .md-cols-4 td:nth-child(4) {
   width: 22%;
+  text-align: left;
+  white-space: normal;
+}
+
+#content .md-table-prose {
+  min-width: 36rem;
+}
+
+#content .md-table-prose th:first-child,
+#content .md-table-prose td:first-child {
+  width: 22%;
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
+  text-align: left;
+  white-space: normal;
+}
+
+#content .md-table-prose th:nth-child(2),
+#content .md-table-prose td:nth-child(2) {
+  width: 33%;
+  font-weight: 400;
+  background: transparent;
+  text-align: left;
+}
+
+#content .md-table-prose th:nth-child(3),
+#content .md-table-prose td:nth-child(3) {
+  width: 12%;
   text-align: center;
-  white-space: nowrap;
+}
+
+#content .md-table-prose th:nth-child(4),
+#content .md-table-prose td:nth-child(4) {
+  width: 33%;
+  text-align: left;
+  white-space: normal;
 }
 
 #content .md-table-level th:first-child,

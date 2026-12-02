@@ -161,6 +161,11 @@ function renderTable(rows) {
   const pictCol = head.findIndex((_, col) => parsed.some((row) => pictRe.test(row[col] || "")));
   const hasPict = pictCol >= 0;
   const levelCols = head.length === 4 && (first === "Уровень" || first === "№-№") ? " md-table-level" : "";
+  const plainCell = (value) => String(value || "").replace(/\*/g, "").trim();
+  const proseCols =
+    head.length === 4 && !levelCols && parsed.some((row) => plainCell(row[0]).length > 4)
+      ? " md-table-prose"
+      : "";
   const ageCols = head.length === 3 && head[1] && head[1].includes("Возраст") ? " md-table-age" : "";
   const levelList = head.length <= 2 && first === "Уровень" ? " md-table-level-list" : "";
   const numCols = head.length === 4 && first === "№" ? " md-table-num" : "";
@@ -198,7 +203,7 @@ function renderTable(rows) {
   } else if (first === "Уровень" && head.length === 11) {
     colgroup = `<colgroup><col style="width:4.6rem">${"<col>".repeat(10)}</colgroup>`;
   }
-  return `<div class="md-table-wrap"><table class="md-table ${kind} md-cols-${head.length}${levelCols}${ageCols}${levelList}${numCols}${hasPict ? (pictCol === head.length - 1 ? " md-table-pict" : " md-table-pict-mid") : ""}">${colgroup}${thead}${tbody}</table></div>`;
+  return `<div class="md-table-wrap"><table class="md-table ${kind} md-cols-${head.length}${levelCols}${proseCols}${ageCols}${levelList}${numCols}${hasPict ? (pictCol === head.length - 1 ? " md-table-pict" : " md-table-pict-mid") : ""}">${colgroup}${thead}${tbody}</table></div>`;
 }
 
 function renderMarkdown(src) {
