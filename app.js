@@ -222,6 +222,12 @@ function renderMarkdown(src) {
       i += 1;
       continue;
     }
+    const taskForm = line.match(/^!form\[(задание|вопрос)\](?:\(([^)]*)\))?$/);
+    if (taskForm) {
+      parts.push(renderTaskForm(taskForm[1], (taskForm[2] || "").trim()));
+      i += 1;
+      continue;
+    }
     const video = line.match(/^!video\[([^\]]*)\]\(([^)]+)\)$/);
     if (video) {
       const caption = video[1] ? `<figcaption>${renderInline(video[1])}</figcaption>` : "";
@@ -308,6 +314,7 @@ function renderMarkdown(src) {
         next.startsWith(">") ||
         next.startsWith("|") ||
         next.startsWith("!video[") ||
+        next.startsWith("!form[") ||
         /^[-*]\s+/.test(next) ||
         /^\d+\.\s+/.test(next)
       ) {
@@ -319,6 +326,54 @@ function renderMarkdown(src) {
     parts.push(`<p>${para.map(renderInline).join("<br>")}</p>`);
   }
   return parts.join("\n");
+}
+
+function renderTaskForm(kind, task) {
+  const area =
+    kind === "задание"
+      ? `<label>Предметная область<input name="area" required autocomplete="off"></label>`
+      : "";
+  const textLabel = kind === "задание" ? "Решение" : "Вопрос";
+  return `<form class="task-form" data-kind="${escapeAttr(kind)}" data-task="${escapeAttr(task)}">
+    <label>Имя<input name="name" required autocomplete="name"></label>
+    <label>Почта<input name="email" type="email" required autocomplete="email"></label>
+    ${area}
+    <label>${textLabel}<textarea name="text" required rows="8"></textarea></label>
+    <button type="submit">Отправить</button>
+    <p class="task-form-note">Откроется письмо в вашей почте. Отправьте его, чтобы я его увидел.</p>
+    <p class="task-form-status" role="status"></p>
+  </form>`;
+}
+
+function taskMailHref(form) {
+  const data = new FormData(form);
+  const kind = form.dataset.kind || "письмо";
+  const task = form.dataset.task || "Практикум";
+  const name = String(data.get("name") || "").trim();
+  const email = String(data.get("email") || "").trim();
+  const area = String(data.get("area") || "").trim();
+  const text = String(data.get("text") || "").trim();
+  const subject = `Практикум, ${kind}: ${task}`;
+  const lines = [`Задача: ${task}`, `Имя: ${name}`, `Почта: ${email}`];
+  if (area) lines.push(`Предметная область: ${area}`);
+  lines.push("", kind === "вопрос" ? "Вопрос:" : "Решение:", text);
+  return `mailto:jfeldman777@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+function bindTaskForms(root) {
+  root.querySelectorAll("form.task-form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const href = taskMailHref(form);
+      const status = form.querySelector(".task-form-status");
+      if (href.length > 7500) {
+        if (status) status.textContent = "Текст слишком длинный для одного письма. Сократите его.";
+        return;
+      }
+      if (status) status.textContent = "Письмо открыто. Отправьте его из почты.";
+      window.location.href = href;
+    });
+  });
 }
 
 function hideCover() {
@@ -991,6 +1046,7 @@ async function openPage(index) {
     }
     if (state.index !== index) return;
     els.content.innerHTML = renderMarkdown(text) + commentBlock(page, comment);
+    bindTaskForms(els.content);
   } catch {
     if (state.index !== index) return;
     els.content.innerHTML = '<p class="load-error">Не удалось открыть главу.</p>';
