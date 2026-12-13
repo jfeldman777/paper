@@ -170,6 +170,10 @@ function renderTable(rows) {
   const ageCols = head.length === 3 && head[1] && head[1].includes("Возраст") ? " md-table-age" : "";
   const levelList = head.length <= 2 && first === "Уровень" ? " md-table-level-list" : "";
   const numCols = head.length === 4 && first === "№" ? " md-table-num" : "";
+  const nameCols =
+    head.length === 5 && first.length <= 2 && parsed.slice(1).some((row) => plainCell(row[0]).length > 6)
+      ? " md-table-names"
+      : "";
   let headerRows = 1;
   while (headerRows < parsed.length && parsed[headerRows][0].trim() === "~") headerRows += 1;
   const spanAt = (r, c) => {
@@ -204,7 +208,7 @@ function renderTable(rows) {
   } else if (first === "Уровень" && head.length === 11) {
     colgroup = `<colgroup><col style="width:4.6rem">${"<col>".repeat(10)}</colgroup>`;
   }
-  return `<div class="md-table-wrap"><table class="md-table ${kind} md-cols-${head.length}${levelCols}${proseCols}${ageCols}${levelList}${numCols}${hasPict ? (pictCol === head.length - 1 ? " md-table-pict" : " md-table-pict-mid") : ""}">${colgroup}${thead}${tbody}</table></div>`;
+  return `<div class="md-table-wrap"><table class="md-table ${kind} md-cols-${head.length}${levelCols}${proseCols}${ageCols}${levelList}${numCols}${nameCols}${hasPict ? (pictCol === head.length - 1 ? " md-table-pict" : " md-table-pict-mid") : ""}">${colgroup}${thead}${tbody}</table></div>`;
 }
 
 function renderMarkdown(src) {
@@ -1107,6 +1111,13 @@ function parseLocation() {
 }
 
 async function route() {
+  const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (raw === "search") {
+    showCover();
+    els.coverScreen.scrollTop = 0;
+    els.shelfSearch?.focus();
+    return;
+  }
   const target = parseLocation();
   if (!target || !VOLUMES[target.volume]) {
     showCover();

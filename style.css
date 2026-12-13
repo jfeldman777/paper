@@ -742,6 +742,45 @@ body.view-part #content {
   width: 14%;
 }
 
+#content .md-table-names {
+  table-layout: auto;
+}
+
+#content .md-cols-5.md-table-names th,
+#content .md-cols-5.md-table-names td {
+  width: auto;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#content .md-table-names th:first-child,
+#content .md-table-names td:first-child {
+  width: 7.4rem;
+  white-space: normal;
+}
+
+#content .md-table-names th:nth-child(2),
+#content .md-table-names td:nth-child(2),
+#content .md-table-names th:nth-child(3),
+#content .md-table-names td:nth-child(3),
+#content .md-table-names th:nth-child(4),
+#content .md-table-names td:nth-child(4) {
+  width: auto;
+}
+
+#content .md-table-matrix.md-table-names td:nth-child(n+2) {
+  font-weight: 400;
+}
+
+#content .md-table-matrix.md-table-names th:nth-child(2) {
+  background: rgba(44, 36, 22, 0.07);
+}
+
+#content .md-table-matrix.md-table-names td:nth-child(2) {
+  background: transparent;
+}
+
 #content .md-abs {
   display: inline-block;
   white-space: nowrap;
