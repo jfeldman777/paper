@@ -466,11 +466,6 @@ function foldChapterLead(root) {
   nodes.slice(keep).forEach((el) => body.appendChild(el));
   details.append(summary, body);
   nodes[keep - 1].after(details);
-  details.addEventListener("toggle", syncNav);
-}
-
-function chapterFold() {
-  return state.volume === "praktikum" ? document.querySelector("#content details.chapter-fold") : null;
 }
 
 function setNavDisabled(prevsDisabled, nextsDisabled) {
@@ -485,36 +480,9 @@ function setNavDisabled(prevsDisabled, nextsDisabled) {
 function syncNav() {
   if (isTocView()) {
     setNavDisabled(false, state.pages.length === 0);
-    setFoldLabels(false, false);
     return;
   }
-  const fold = chapterFold();
-  const moreInside = Boolean(fold && !fold.open);
-  setNavDisabled(false, !moreInside && state.index >= state.pages.length - 1);
-  setFoldLabels(moreInside, Boolean(fold && fold.open));
-}
-
-function setFoldLabels(moreInside, restOpen) {
-  const nextLabel = moreInside ? "Дальше" : "Следующая глава";
-  const prevLabel = restOpen ? "К началу главы" : "Предыдущая глава";
-  els.pageNexts.forEach((el) => {
-    el.title = nextLabel;
-    el.setAttribute("aria-label", nextLabel);
-  });
-  els.pagePrevs.forEach((el) => {
-    el.title = prevLabel;
-    el.setAttribute("aria-label", prevLabel);
-  });
-}
-
-function revealChapterRest() {
-  const fold = chapterFold();
-  if (!fold || fold.open) return false;
-  fold.open = true;
-  const reader = document.getElementById("reader");
-  const top = fold.getBoundingClientRect().top - reader.getBoundingClientRect().top + reader.scrollTop;
-  reader.scrollTop = Math.max(0, top - 12);
-  return true;
+  setNavDisabled(false, state.index >= state.pages.length - 1);
 }
 
 function foldSearch(text) {
@@ -1149,12 +1117,6 @@ function goPrev() {
     showBookCover();
     return;
   }
-  const fold = chapterFold();
-  if (fold && fold.open) {
-    fold.open = false;
-    document.getElementById("reader").scrollTop = 0;
-    return;
-  }
   if (state.index <= 0) {
     showToc();
     return;
@@ -1167,8 +1129,46 @@ function goNext() {
     openPage(0);
     return;
   }
-  if (revealChapterRest()) return;
   if (state.index < state.pages.length - 1) openPage(state.index + 1);
+}
+
+function isReadingPage() {
+  const body = document.body;
+  return !body.classList.contains("cover-open")
+    && !body.classList.contains("view-toc")
+    && !body.classList.contains("view-book-cover");
+}
+
+function bindChapterSwipe() {
+  const reader = document.getElementById("reader");
+  if (!reader) return;
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+  reader.addEventListener("touchstart", (event) => {
+    if (!isReadingPage() || event.touches.length !== 1) {
+      tracking = false;
+      return;
+    }
+    const target = event.target;
+    if (target instanceof Element && target.closest("input, textarea, button, a, summary, .md-table-wrap")) {
+      tracking = false;
+      return;
+    }
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  reader.addEventListener("touchend", (event) => {
+    if (!tracking) return;
+    tracking = false;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (dx < 0) goNext();
+    else goPrev();
+  }, { passive: true });
 }
 
 function volumeHash(page) {
@@ -1407,6 +1407,7 @@ async function boot() {
   });
   els.pagePrevs.forEach((el) => el.addEventListener("click", goPrev));
   els.pageNexts.forEach((el) => el.addEventListener("click", goNext));
+  bindChapterSwipe();
   els.tocTop.addEventListener("click", showToc);
   els.tocBottom.addEventListener("click", showToc);
   els.listenBtn?.addEventListener("click", toggleListen);
