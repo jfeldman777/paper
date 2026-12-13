@@ -211,7 +211,7 @@ function renderTable(rows) {
   return `<div class="md-table-wrap"><table class="md-table ${kind} md-cols-${head.length}${levelCols}${proseCols}${ageCols}${levelList}${numCols}${nameCols}${hasPict ? (pictCol === head.length - 1 ? " md-table-pict" : " md-table-pict-mid") : ""}">${colgroup}${thead}${tbody}</table></div>`;
 }
 
-function renderMarkdown(src) {
+function renderMarkdown(src, options = {}) {
   const lines = String(src || "").replace(/\r\n/g, "\n").split("\n");
   const parts = [];
   let i = 0;
@@ -258,7 +258,13 @@ function renderMarkdown(src) {
       continue;
     }
     if (line.startsWith("## ")) {
-      parts.push(`<h2>${renderInline(line.slice(3))}</h2>`);
+      const title = line.slice(3);
+      const fold = options.foldTheory && /^Теория(?:\s|,|$)/.test(title);
+      parts.push(
+        fold
+          ? `<h2 class="theory-fold-heading">${renderInline(title)}</h2>`
+          : `<h2>${renderInline(title)}</h2>`
+      );
       i += 1;
       continue;
     }
@@ -329,7 +335,15 @@ function renderMarkdown(src) {
     }
     parts.push(`<p>${para.map(renderInline).join("<br>")}</p>`);
   }
-  return parts.join("\n");
+  let html = parts.join("\n");
+  if (options.foldTheory) {
+    html = html.replace(
+      /<h2 class="theory-fold-heading">([\s\S]*?)<\/h2>\n?([\s\S]*?)(?=\n<h2>|$)/g,
+      (_, title, body) =>
+        `<details class="theory-fold"><summary>${title}</summary><div class="theory-fold-body">${body}</div></details>`
+    );
+  }
+  return html;
 }
 
 function renderTaskForm(kind, task) {
@@ -1049,7 +1063,7 @@ async function openPage(index) {
       }
     }
     if (state.index !== index) return;
-    els.content.innerHTML = renderMarkdown(text) + commentBlock(page, comment);
+    els.content.innerHTML = renderMarkdown(text, { foldTheory: state.volume === "praktikum" }) + commentBlock(page, comment);
     bindTaskForms(els.content);
   } catch {
     if (state.index !== index) return;
