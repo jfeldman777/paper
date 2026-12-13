@@ -430,6 +430,49 @@ function currentPage() {
   return state.pages[state.index];
 }
 
+function isShortParagraph(el) {
+  if (el.tagName !== "P" || el.querySelector("img")) return false;
+  const text = el.textContent.trim();
+  return text.length > 0 && text.length <= 240;
+}
+
+function chapterLeadCount(nodes) {
+  let i = 0;
+  while (i < nodes.length && /^H[23]$/.test(nodes[i].tagName)) i += 1;
+  let paras = 0;
+  while (i < nodes.length && paras < 2 && nodes[i].tagName === "P") {
+    if (paras === 1 && (!isShortParagraph(nodes[i - 1]) || !isShortParagraph(nodes[i]))) break;
+    i += 1;
+    paras += 1;
+    if (paras === 1 && !isShortParagraph(nodes[i - 1])) break;
+  }
+  if (paras === 0 && i === 0 && nodes.length) return 1;
+  return i;
+}
+
+function foldChapterLead(root) {
+  if (state.volume !== "praktikum") return;
+  const page = state.pages[state.index];
+  if (page && page.id === "0") return;
+  const nodes = [...root.children].filter((el) => !el.classList.contains("now-comment"));
+  const keep = chapterLeadCount(nodes);
+  if (keep <= 0 || keep >= nodes.length) return;
+  const details = document.createElement("details");
+  details.className = "chapter-fold";
+  const summary = document.createElement("summary");
+  summary.textContent = "Дальше";
+  const body = document.createElement("div");
+  body.className = "chapter-fold-body";
+  nodes.slice(keep).forEach((el) => body.appendChild(el));
+  details.append(summary, body);
+  nodes[keep - 1].after(details);
+  details.addEventListener("toggle", syncNav);
+}
+
+function chapterFold() {
+  return state.volume === "praktikum" ? document.querySelector("#content details.chapter-fold") : null;
+}
+
 function setNavDisabled(prevsDisabled, nextsDisabled) {
   els.pagePrevs.forEach((el) => {
     el.disabled = prevsDisabled;
@@ -442,9 +485,36 @@ function setNavDisabled(prevsDisabled, nextsDisabled) {
 function syncNav() {
   if (isTocView()) {
     setNavDisabled(false, state.pages.length === 0);
+    setFoldLabels(false, false);
     return;
   }
-  setNavDisabled(false, state.index >= state.pages.length - 1);
+  const fold = chapterFold();
+  const moreInside = Boolean(fold && !fold.open);
+  setNavDisabled(false, !moreInside && state.index >= state.pages.length - 1);
+  setFoldLabels(moreInside, Boolean(fold && fold.open));
+}
+
+function setFoldLabels(moreInside, restOpen) {
+  const nextLabel = moreInside ? "Дальше" : "Следующая глава";
+  const prevLabel = restOpen ? "К началу главы" : "Предыдущая глава";
+  els.pageNexts.forEach((el) => {
+    el.title = nextLabel;
+    el.setAttribute("aria-label", nextLabel);
+  });
+  els.pagePrevs.forEach((el) => {
+    el.title = prevLabel;
+    el.setAttribute("aria-label", prevLabel);
+  });
+}
+
+function revealChapterRest() {
+  const fold = chapterFold();
+  if (!fold || fold.open) return false;
+  fold.open = true;
+  const reader = document.getElementById("reader");
+  const top = fold.getBoundingClientRect().top - reader.getBoundingClientRect().top + reader.scrollTop;
+  reader.scrollTop = Math.max(0, top - 12);
+  return true;
 }
 
 function foldSearch(text) {
@@ -1064,7 +1134,9 @@ async function openPage(index) {
     }
     if (state.index !== index) return;
     els.content.innerHTML = renderMarkdown(text, { foldTheory: state.volume === "praktikum" }) + commentBlock(page, comment);
+    foldChapterLead(els.content);
     bindTaskForms(els.content);
+    syncNav();
   } catch {
     if (state.index !== index) return;
     els.content.innerHTML = '<p class="load-error">Не удалось открыть главу.</p>';
@@ -1075,6 +1147,12 @@ async function openPage(index) {
 function goPrev() {
   if (isTocView()) {
     showBookCover();
+    return;
+  }
+  const fold = chapterFold();
+  if (fold && fold.open) {
+    fold.open = false;
+    document.getElementById("reader").scrollTop = 0;
     return;
   }
   if (state.index <= 0) {
@@ -1089,6 +1167,7 @@ function goNext() {
     openPage(0);
     return;
   }
+  if (revealChapterRest()) return;
   if (state.index < state.pages.length - 1) openPage(state.index + 1);
 }
 

@@ -651,6 +651,39 @@ body.view-part #content {
   margin-top: 0;
 }
 
+#content .chapter-fold {
+  margin: 0.35rem 0 1.25rem;
+}
+
+#content .chapter-fold summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  width: fit-content;
+  color: var(--accent);
+  font-size: 1.05rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+#content .chapter-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+#content .chapter-fold summary::before {
+  content: "▸";
+  flex: none;
+  font-size: 0.85em;
+}
+
+#content .chapter-fold[open] summary::before {
+  content: "▾";
+}
+
+#content .chapter-fold-body > :first-child {
+  margin-top: 0.85rem;
+}
+
 #content h3 {
   margin-top: 1.35rem;
   font-size: 1.08rem;
