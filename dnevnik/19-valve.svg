@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="500" viewBox="0 0 680 500">
+  <rect width="680" height="500" fill="#fffdf8"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#8b4513"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Georgia, "Times New Roman", serif; fill: #2c2416; }
+    .h { font-size: 18px; font-weight: 700; }
+    .t { font-size: 16px; }
+    .s { font-size: 14px; fill: #6b5f4d; }
+  </style>
+<rect x="170" y="16" width="460" height="52" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="h" x="400.0" y="48.0" text-anchor="middle">Несовершенство системы управления</text>
+  <line x1="400" y1="68" x2="400" y2="92" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="170" y="96" width="460" height="52" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="t" x="400.0" y="128.0" text-anchor="middle">Рост количества и остроты проблем</text>
+  <line x1="400" y1="148" x2="400" y2="172" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="170" y="176" width="460" height="52" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="t" x="400.0" y="208.0" text-anchor="middle">Рост нагрузки на участников управления</text>
+  <line x1="400" y1="228" x2="400" y2="252" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="170" y="256" width="460" height="52" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="t" x="400.0" y="288.0" text-anchor="middle">Сокращение горизонта планирования</text>
+  <line x1="400" y1="308" x2="400" y2="332" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="170" y="336" width="460" height="64" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="t" x="400.0" y="363.0" text-anchor="middle">Снижение способности пересматривать</text>
+  <text class="t" x="400.0" y="385.0" text-anchor="middle">саму систему управления</text>
+  <line x1="400" y1="400" x2="400" y2="424" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="170" y="428" width="460" height="52" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="h" x="400.0" y="460.0" text-anchor="middle">Сохранение несовершенства системы</text>
+  <path d="M170 454 H64 V42 H164" stroke="#8b4513" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text class="s" x="78" y="248" text-anchor="middle">снова</text>
+</svg>

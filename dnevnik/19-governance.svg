@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="754" viewBox="0 0 640 754">
+  <rect width="640" height="754" fill="#fffdf8"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#8b4513"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Georgia, "Times New Roman", serif; fill: #2c2416; }
+    .h { font-size: 18px; font-weight: 700; }
+    .t { font-size: 16px; }
+    .s { font-size: 14px; fill: #6b5f4d; }
+  </style>
+<rect x="120" y="16" width="400" height="48" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="h" x="320.0" y="46.0" text-anchor="middle">РАЗНООБРАЗИЕ ОБЩЕСТВА</text>
+  <rect x="120" y="92" width="400" height="48" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="t" x="320.0" y="122.0" text-anchor="middle">Выбор представителей</text>
+  <rect x="120" y="168" width="400" height="48" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="h" x="320.0" y="198.0" text-anchor="middle">СОБРАНИЕ РАЗНЫХ ЛИДЕРОВ</text>
+  <rect x="120" y="244" width="400" height="48" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="t" x="320.0" y="274.0" text-anchor="middle">Постановка задачи</text>
+  <rect x="120" y="320" width="400" height="48" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="h" x="320.0" y="350.0" text-anchor="middle">НЕЗАВИСИМЫЕ ЭКСПЕРТЫ</text>
+  <rect x="120" y="396" width="400" height="94" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="t" x="320.0" y="427.0" text-anchor="middle">Разработка альтернатив</text>
+  <text class="t" x="320.0" y="449.0" text-anchor="middle">Моделирование последствий</text>
+  <text class="t" x="320.0" y="471.0" text-anchor="middle">Оценка затрат и рисков</text>
+  <rect x="120" y="518" width="400" height="48" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="h" x="320.0" y="548.0" text-anchor="middle">СОБРАНИЕ РАЗНЫХ ЛИДЕРОВ</text>
+  <rect x="120" y="594" width="400" height="48" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="t" x="320.0" y="624.0" text-anchor="middle">Выбор альтернативы</text>
+  <rect x="120" y="670" width="400" height="48" rx="8" fill="#f4eadc" stroke="#8b4513" stroke-width="1.4"/>
+  <text class="h" x="320.0" y="700.0" text-anchor="middle">Исполнение</text>
+  <line x1="320.0" y1="64" x2="320.0" y2="90" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320.0" y1="140" x2="320.0" y2="166" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320.0" y1="216" x2="320.0" y2="242" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320.0" y1="292" x2="320.0" y2="318" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320.0" y1="368" x2="320.0" y2="394" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320.0" y1="490" x2="320.0" y2="516" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320.0" y1="566" x2="320.0" y2="592" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320.0" y1="642" x2="320.0" y2="668" stroke="#8b4513" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>
