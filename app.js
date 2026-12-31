@@ -152,7 +152,7 @@ function renderTable(rows) {
         ? "md-table-pairs"
         : "md-table-list"
       : head.length === 3
-        ? first === "№" || first.length <= 2
+        ? first === "№" || (first.length > 0 && first.length <= 2)
           ? "md-table-compare"
           : first === "Уровень"
             ? "md-table-fields"
