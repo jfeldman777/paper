@@ -304,13 +304,14 @@ function renderMarkdown(src, options = {}) {
     }
     if (/^\d+\.\s+/.test(line)) {
       const items = [];
+      const start = Number(line.match(/^(\d+)\./)[1]);
       while (i < lines.length) {
         const item = lines[i].trim().match(/^(\d+)\.\s+(.*)$/);
         if (!item) break;
         items.push(`<li>${renderInline(item[2])}</li>`);
         i += 1;
       }
-      parts.push(`<ol>${items.join("")}</ol>`);
+      parts.push(`<ol${start > 1 ? ` start="${start}"` : ""}>${items.join("")}</ol>`);
       continue;
     }
     const para = [line];

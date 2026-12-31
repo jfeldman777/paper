@@ -762,6 +762,8 @@ body.view-part #content {
   padding: 0.5rem 0.7rem;
   text-align: left;
   vertical-align: top;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 #content .md-table th {
@@ -1350,6 +1352,21 @@ body.view-part #content {
 @media (max-width: 640px) {
   #reader {
     padding: 1.15rem 1.25rem 2.5rem;
+  }
+
+  #content .md-table th,
+  #content .md-table td {
+    padding: 0.4rem 0.4rem;
+  }
+
+  #content .md-cols-3 {
+    min-width: 36rem;
+    table-layout: auto;
+  }
+
+  #content .md-table-grid th,
+  #content .md-table-grid td {
+    width: auto;
   }
 }
 
